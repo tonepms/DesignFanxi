@@ -1,0 +1,6 @@
+# 运行依赖（不再需要 torch）
+numpy
+pillow
+onnxruntime
+# 可选：只有改了 vocab.py 要重新导出 ONNX 时才需要
+# torch open_clip_torch onnx onnxscript

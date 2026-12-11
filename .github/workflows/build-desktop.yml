@@ -1,0 +1,50 @@
+# 在 GitHub 上同时构建 macOS（Apple 芯片 + Intel）和 Windows 安装包。
+# 用法：把 design-vault 作为仓库根目录推到 GitHub → Actions → Build desktop → Run workflow；
+#       产物在该次运行页面底部的 Artifacts 里下载。打 v* 标签时也会自动构建。
+# ONNX 模型不进仓库（176MB）：CI 里装 torch 现场从 OpenAI 原版权重导出，并与 torch 输出逐张核对。
+name: Build desktop
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-14      # Apple 芯片 arm64
+          - os: macos-15-intel   # Intel x86_64（GitHub 已下线 macos-13；若该标签不可用，删掉这一行即可）
+          - os: windows-latest
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Export CLIP to ONNX
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install open_clip_torch onnx onnxscript onnxruntime pillow numpy
+          python desktop/tools/export_onnx.py
+
+      - name: Build macOS
+        if: runner.os == 'macOS'
+        run: PYTHON=python bash desktop/build_mac.sh
+
+      - name: Build Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./desktop/build_win.ps1
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DesignFanxi-${{ matrix.os }}
+          path: |
+            desktop/dist/*.dmg
+            desktop/dist/*.zip
+            desktop/dist/*-setup.exe
+          if-no-files-found: error

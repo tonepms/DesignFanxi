@@ -1,0 +1,31 @@
+Design Fanxi · Windows 安装包打包说明
+=====================================
+
+这个压缩包里是 Design Fanxi 的源码和识图模型，不含任何个人素材、设置和 API 密钥。
+
+一、准备（只需一次）
+  1. 安装 Python 3.12：https://www.python.org/downloads/
+     安装第一屏务必勾选「Add python.exe to PATH」。
+  2. 安装 Inno Setup 6（用来生成 setup.exe 安装程序）：https://jrsoftware.org/isdl.php
+     不装也能打包，但只会得到免安装的 zip 版。
+
+二、打包
+  1. 把整个压缩包解压到一个路径里没有特殊字符的位置，例如 D:\design-vault
+  2. 双击「Windows一键打包.bat」
+  3. 第一次要联网下载依赖，大约 5~15 分钟；完成后会自动打开 desktop\dist 文件夹。
+
+三、产物
+  DesignFanxi-1.0.0-win-x64-setup.exe   安装程序，双击安装（不需要管理员权限）
+  DesignFanxi-1.0.0-win-x64.zip         免安装版，解压后运行 DesignFanxi.exe
+
+四、装好之后
+  - Windows 版的数据和 Mac 版是分开的，在 %APPDATA%\DesignVault 里。
+  - 第一次打开要在「设置」里重新填识图模型（火山方舟）的地址、模型 ID 和 API 密钥，
+    生图会自动复用这把密钥；再添加素材文件夹。
+  - 生成的作品保存在「图片\Design Fanxi 作品」。
+  - Windows 10/11 一般都自带 WebView2；如果打开是白屏，安装微软 WebView2 运行时即可：
+    https://developer.microsoft.com/microsoft-edge/webview2/
+
+五、常见问题
+  - 双击 bat 闪退或提示找不到 python：Python 没勾选 Add to PATH，重装时勾上。
+  - 杀毒软件拦截：PyInstaller 打出来的程序偶尔会被误报，添加信任即可。

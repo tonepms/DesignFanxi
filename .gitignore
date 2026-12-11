@@ -1,0 +1,26 @@
+# 构建产物与本地环境
+desktop/.venv/
+desktop/build/
+desktop/dist/
+__pycache__/
+# 大文件：模型权重与导出的 ONNX（CI 会现场导出）
+data/clip-model/
+data/clip-onnx/
+# 个人素材库数据（含 API 密钥配置）
+data/vault.db
+data/thumbs/
+data/config.json
+data/logs/
+_backup/
+
+# 内部工作文档（含本机环境信息，不公开）
+需求说明.md
+审阅与修复报告.md
+# 系统文件
+.DS_Store
+*.pyc
+# 数据目录里的其他运行文件
+data/webview/
+data/creations/
+# 含自有品牌产品的图，不公开
+test-assets/海报_奶油暖蓝.jpg
